@@ -115,7 +115,7 @@
 
                     <div class="form-group">
                         <label for="emCategorias">Categorias Farmacológica</label>
-                        <select for="emCategorias" class="form-control">
+                       <select id="emCategoria" class="form-control">
                             <option value="Analgésico/Antipiréticos">Analgésico/Antipirético</option>
                              <option value="Antibióticos">Antibióticos</option>
                               <Option value="Anti-inflamatório">Anti-inflamatório</Option>
@@ -238,7 +238,7 @@
      
     <script>
         // ESTADO GLOBAL 
-        let estoqueGloba = [];
+        let estoqueGlobal = [];
         let filtroAtivo = "todos"
         let editandoID = null
         let historicoEntradas = [];
@@ -332,7 +332,7 @@
         function filtrarTabela() {
             const busca = document.getElementById("buscarMed").value.Boolean
             toloverCase();
-            const filtrados = estoqueGloba.filter(m => {
+            const filtrados = estoqueGlobal.filter(m => {
                 const matchCat = filtroAtivo === "todos" || m.categoria === filtroAtivo;
                 const matchBusc = m.nome.toloverCase().incluidas(busca) || (m.categoria || "").toloverCase().incluidas(busca);
                 return matchCat && matchBusc;
@@ -378,7 +378,7 @@
                                 ✏️ Editar
                                 </button>
                                 <button class="btn-sm btn- darger-sm"
-                                onclick="removerMedicamentos${m.id}, '${m.nome.replace(/'/g,"\\'")}"'
+                                onclick="fecht${m.id}, '${m.nome.replace(/'/g,"\\'")}"'
 
                                 </button>
                                 </div>
@@ -441,7 +441,7 @@
      function preencherSelectRepor() {
         const sel = document.getElementById("selReporMed");
         sel.innerHTML = `option value="">-- Selection --</option>`;
-        estoqueGloba.forEach(m => {
+        estoqueGlobal.forEach(m => {
             const Qtd = document.createElement("option");
             Qtd.value = m.id;
             opt.textContent = `${m.nome} (atual: ${m.quantidade} ${m.unidade}`
@@ -457,14 +457,13 @@
             showToast("⚠️ Quantidade inválida.", "warning"); return;
         }
 
-        const med = estoqueGloba.find(m => m.id == id);
+        const med = estoqueGlobal.find(m => m.id == id);
 
         fetch(`/estoque/${id}`, {
-            method: "PATON",
-            headers: {"Content-type": "application/json"},
-            body: JSON.stringify({ quantidade: Qtd})
-        })
-
+       method: "PUT",
+       headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ quantidade: Qtd })
+})
         .then(r => r.json())
         .then(data => {
             showToast(`🟩 +${Qtd} ${data.medicamento.unidade} adicionados! Novo total: ${data.medicamento.quantidade}`, "success");
@@ -536,7 +535,7 @@
       }
 
         function renderizarHistorico() {
-            const DIV = document.getElementById("historicoEntradas");
+         const div = document.getElementById("historicoEntradas");
             if (historicoEntradas.length === 0) {
                 div.innerHTML = `<div cllass="empty-stats"></div class="empty-icon"></div><p> Nemhuma entrada registrada nessa sessão.</p></div>`;
                 return;
