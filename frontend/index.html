@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="css/style2.css">
+  <link rel="stylesheet" href="css/style2.css">
 </head>
 <body>
 
 <div class="container">
 
-<img src="logo-hospital.png" width="950" alt="Logótipo">
+  <img src="logo-hospital.png" width="950" alt="Logótipo">
 
   <h2>🏥 Sistema Hospitalar</h2>
   <input id="usuario" placeholder="Usuário">
   <input id="senha" type="password" placeholder="Senha">
-<button onclick="alert('O botão está funcionando!'); login()">Entrar</button>
+
+  <button onclick="login()">Entrar</button>
 </div>
 
 <script>
-
 function login() {
-  alert("Iniciando login...");
-
   fetch("/login", {
     method: "POST",
     headers: {
@@ -30,13 +28,8 @@ function login() {
       senha: document.getElementById("senha").value
     })
   })
-  .then(res => {
-    alert("Servidor respondeu: " + res.status);
-    return res.json();
-  })
+  .then(res => res.json())
   .then(data => {
-    alert(JSON.stringify(data));
-
     if (data.tipo === "triagem") {
       location.href = "triagem.html";
     } else if (data.tipo === "medico") {
@@ -46,9 +39,10 @@ function login() {
     }
   })
   .catch(erro => {
-    alert("Erro no login: " + erro);
+    console.error("Erro no login:", erro);
   });
 }
 </script>
+
 </body>
 </html>
