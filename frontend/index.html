@@ -42,6 +42,14 @@ function login() {
     console.error("Erro no login:", erro);
   });
 }
+
+  // Atalho secreto: Ctrl + Alt + A abre a página admin.html
+window.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && e.altKey && e.code === "KeyA") {
+        e.preventDefault();
+        window.location.href = "./admin.html";
+    }
+});
 </script>
 
 </body>
